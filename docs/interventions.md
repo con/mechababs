@@ -33,14 +33,13 @@ Run each step as its own command rather than one pasted block, so a step interru
    ```
    This commits in the derivative, then records its new commit in each dataset above it, one commit per level; clean sibling cells are untouched.
    Name the file, not only the derivative: `datalad save -d . <derivative>` checks only the derivative's recorded commit, finds nothing changed, and makes an empty commit at the root, which walks every subdataset below it and can take minutes at a superstudy.
-3. Push, unless the only edit is to `participant_job.sh`:
+3. Push to both RIAs, after every edit:
    ```bash
    datalad push -d <derivative> --to input
    datalad push -d <derivative> --to output
    ```
-   sbatch reads `participant_job.sh` from the derivative on disk when it submits, so an SBATCH edit takes effect without a push.
-   Every other file under `code/`, such as the app's flags in `code/<app>_zip.sh`, is read by the job from its clone of the input RIA, so without the push the resubmitted job silently runs the old version.
-   Pushing after an SBATCH edit is harmless, and keeps both RIAs at the derivative's commit.
+   The job clones the input RIA and runs the app from that clone, so an edit to any file it reads there, such as the app's flags in `code/<app>_zip.sh`, takes effect only once pushed; without the push the resubmitted job silently runs the old version.
+   sbatch reads `participant_job.sh` from the derivative on disk, so an SBATCH-only edit would take effect without the push; push anyway, so the RIAs always match the derivative.
 4. With the campaign selected (`source .mechababs/campaigns/<label>/env.sh`), `babs submit <derivative>` resubmits only the jobs without results, leaving the successful ones alone.
 5. `mechababs iterate` re-derives the cell's state on the next iterate; the earlier flag was a per-iterate reading, not a persisted state, so once the jobs succeed the cell merges.
 
