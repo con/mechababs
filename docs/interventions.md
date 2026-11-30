@@ -21,16 +21,29 @@ Read the log, decide what happened, then pick one of the two repairs below.
 
 ## Per-job surgery: repair a derivative in place
 
-When a job failed for a reason a human has to fix, such as an out-of-memory kill needing more memory, the derivative is repaired rather than redone.
+When a job failed for a reason a human has to fix, such as an out-of-memory kill or a walltime too short, the derivative is repaired rather than redone.
+`<derivative>` below is its path from the root of the configured level: `derivatives/<name>` at a study, `<member>/derivatives/<name>` at a superstudy.
+Run the steps one at a time and check each succeeded before the next: a failed save followed by a push and a submit runs the job on the old version.
+Every edit is saved and pushed, whichever file it touches.
 
-1. Edit the job script inside the derivative: in `derivatives/<name>/code/participant_job.sh`, `#SBATCH --mem=24G` becomes `40G`.
-2. From the study root, `datalad save -r -d . derivatives/<name>`.
-   Path-scoped, so the change lands as one commit in the derivative and one in the study, and clean sibling cells are untouched.
-3. `babs submit derivatives/<name>` resubmits only the jobs without results, leaving the successful ones alone.
-4. `mechababs iterate` re-derives the cell's state on the next iterate; the earlier flag was a per-iterate reading, not a persisted state, so once the jobs succeed the cell merges.
-
-This works for the SBATCH-level settings babs reads from the job script when it submits.
-Changing the app's own invocation is a different kind of change and is not covered here.
+1. Edit the file inside the derivative:
+   - a resource, in the job script `<derivative>/code/participant_job.sh`: `#SBATCH --mem=24G` becomes `40G`, or `#SBATCH --time=2-00:00:00` becomes `5-00:00:00`;
+   - an app flag, in `<derivative>/code/<container>_zip.sh`, where `<container>` is the app config's `mechababs.container.name` (for example `bids-fmriprep`).
+2. From the level's root, save with every edited file named:
+   ```bash
+   datalad save -d . -m "<why>" <derivative>/code/<edited file>
+   ```
+   This commits in the derivative, then records its new commit in each dataset above it, one commit per level; clean sibling cells are untouched.
+   Name the files, not only the derivative: `datalad save -d . <derivative>` compares only the derivative's recorded commit, so it leaves your edit uncommitted, and its attempt to commit nothing walks every subdataset, which can take minutes at a superstudy.
+3. Push to both RIAs:
+   ```bash
+   datalad push -d <derivative> --to input
+   datalad push -d <derivative> --to output
+   ```
+   The job clones the input RIA, runs the app from that clone, and branches its results from that commit.
+   So without the push an app-flag edit silently does not take effect, and no edit enters the history each new result records.
+4. With the campaign selected (`source .mechababs/campaigns/<label>/env.sh`, which puts the campaign's own babs on `PATH`), `babs submit <derivative>` resubmits only the jobs without results, leaving the successful ones alone.
+5. `mechababs iterate` re-derives the cell's state on the next iterate; the earlier flag was a per-iterate reading, not a persisted state, so once the jobs succeed the cell merges.
 
 **Provenance consequence:** the derivative is deliberately heterogeneous, some subjects at the old setting and some at the new, and the recorded config no longer reproduces every job.
 That is what makes the intervention worth recording, and why the edit is a commit in the derivative's own history rather than a hand fix.
