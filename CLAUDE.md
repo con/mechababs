@@ -89,7 +89,7 @@ When in doubt, ask: does this make the research object more **S**elf-contained, 
 ## Babs source
 
 mechababs targets **vanilla babs `main`** by default (`PennLINC/babs`, or a PR branch under test), and can point at a fork when one is needed — but a fork is a liability we'd rather not carry, so prefer pushing what we need upstream.
-A campaign pins the chosen ref with `campaign init --babs URL@REF`; the released babs predates fixes mechababs depends on, so real runs pin `main` or a branch.
+A campaign pins the chosen ref with `campaign init --babs URL@REF`; real runs pin `main` or a branch.
 
 ## Where to read in
 

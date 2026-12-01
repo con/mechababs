@@ -18,8 +18,9 @@ inside it. Real studies are never touched.
 The two pins get there differently, and the asymmetry is the point: with no
 ``--mechababs``, ``campaign init`` pins whichever mechababs is running it, so the
 fixture campaign records the code being validated; babs is a dependency of the
-*generated campaign*, not of mechababs, so the fixture campaign gets what a user's
-would. Both are overridable (``--mechababs URL@REF``, ``--babs URL@REF``), which is
+*generated campaign*, not of mechababs, so the fixture campaign cannot mirror the
+caller and pins babs ``main`` (``DEFAULT_BABS`` in the e2e ``conftest.py``), a
+default meant to become the release a user's campaign gets. Both are overridable (``--mechababs URL@REF``, ``--babs URL@REF``), which is
 how a branch gets tested.
 """
 

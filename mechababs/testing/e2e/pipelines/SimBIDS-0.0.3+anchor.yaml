@@ -13,8 +13,8 @@ mechababs:
     # A PLAIN ReproNim/containers clone — the same dataset a production config
     # names, no shim and no vendoring step. babs resolves the image out of the
     # datalad-containers registration (`images/bids/bids-simbids--0.0.3.sif`)
-    # rather than its own default layout, which needs babs with PennLINC/babs#399
-    # — on babs main, in no release yet, so the suite pins babs main.
+    # rather than its own default layout, which needs babs with PennLINC/babs#399;
+    # the suite pins babs main.
     #
     # A relative source resolves against the STUDY root, and the suite's studies
     # are built as siblings of the clone under the e2e workdir. A production config
