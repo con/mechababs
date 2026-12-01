@@ -54,8 +54,7 @@ CONTAINERS_URL = "https://github.com/ReproNim/containers.git"
 SIMBIDS_IMAGE = "images/bids/bids-simbids--0.0.3.sif"
 
 # babs main, not a release: the suite's app configs point at a native
-# ReproNim/containers layout, which only `PennLINC/babs#399` resolves (merged to
-# main, in no release yet). Drop this default back to None once a release carries it.
+# ReproNim/containers layout, which needs a babs carrying `PennLINC/babs#399`.
 DEFAULT_BABS = "https://github.com/PennLINC/babs.git@main"
 
 # What a scenario adds to a campaign's declaration to make its environment move.

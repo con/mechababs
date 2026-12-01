@@ -47,7 +47,7 @@ datalad clone https://github.com/ReproNim/containers.git $WS/containers
 ```
 
 babs resolves the image out of that dataset's datalad-containers registration, which needs a babs carrying `PennLINC/babs#399`.
-It is merged but in no release, so pin babs by git ref at `campaign init` (`--babs https://github.com/PennLINC/babs.git@main`).
+`--babs https://github.com/PennLINC/babs.git@main` at `campaign init` carries it.
 
 ## The campaign venv is the only venv you need
 

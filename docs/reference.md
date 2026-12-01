@@ -42,7 +42,7 @@ Which source datasets the campaign acts on is a separate step, `add-dataset`.
 - `--limit N` caps each source dataset's inclusion to the first N eligible subjects (default: all). It is recorded in the campaign's `campaign.yaml`.
 - `--babs URL@REF` pins babs to a git checkout instead of the default, the latest babs release, frozen to an exact version by the lock.
   `URL` is anything git clones, a local checkout included, which is how a babs branch gets run through a campaign.
-  The released babs cannot resolve an image out of a ReproNim/containers dataset (`PennLINC/babs#399` is merged but in no release), so a campaign whose app configs point at one pins babs by ref, for example `--babs https://github.com/PennLINC/babs.git@main`.
+  Resolving an image out of a ReproNim/containers dataset needs a babs carrying `PennLINC/babs#399`, for example `--babs https://github.com/PennLINC/babs.git@main`.
 - `--mechababs URL@REF` pins a different mechababs (default: the one running the command, pinned by its resolved commit).
 
 Init never clobbers, and it does not scaffold input studies.

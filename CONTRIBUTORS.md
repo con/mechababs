@@ -68,7 +68,7 @@ To run against a branch, set `BABS_SPEC`; it takes anything `git clone` accepts,
 export BABS_SPEC=https://github.com/PennLINC/babs.git@main
 ```
 
-Today that pin is required rather than optional: the released babs predates `PennLINC/babs#399`, without which the image cannot be resolved out of the ReproNim/containers clone.
+The image is resolved out of the ReproNim/containers clone, which needs a babs carrying `PennLINC/babs#399`.
 
 **Reading the result.** The script's exit code is pytest's, so trust it; do not append `; echo` or anything else that would overwrite it.
 The verdict is the `N passed` / `N failed` line.

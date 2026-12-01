@@ -157,8 +157,8 @@ mkdir -p "$UV_CACHE"
 
 # Forward BABS_SPEC (the babs ref under test) into the container if set. Unset, the
 # suite pins babs main itself (see the `babs_pin` fixture: the app configs name a
-# native ReproNim/containers layout, which only PennLINC/babs#399 resolves, and no
-# release carries it) — so this is the OVERRIDE, not the only way to get a sane pin.
+# native ReproNim/containers layout, which needs a babs carrying PennLINC/babs#399)
+# — so this is the OVERRIDE, not the only way to get a sane pin.
 # An https URL must be public (the container clones anonymously); a local path works
 # too, as long as it is under $MECHABABS_E2E_WORKDIR, which is bind-mounted at the
 # same path inside the container. That is how an unpushed branch gets tested.

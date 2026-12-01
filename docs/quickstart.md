@@ -55,7 +55,7 @@ uvx --from git+https://github.com/con/mechababs@main mechababs campaign init dem
 `campaign init` copies your configs into `.mechababs/campaigns/demo/`, pins mechababs and babs into a `uv.lock`, builds the campaign's own venv from that lock, and commits the lot into the study.
 The lock is the campaign's provenance: it records exactly which code ran.
 
-`--babs` points at babs's `main` because babs has not had a release in a long time, and the released version predates fixes mechababs depends on.
+`--babs` points at babs's `main`, so the campaign runs babs as it is upstream now.
 `--limit 2` caps each source dataset at its first two eligible subjects; leave it off for a real run.
 
 ## 4. Select the campaign
