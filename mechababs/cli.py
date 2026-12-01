@@ -168,8 +168,8 @@ def cmd_test_cluster(args):
     With no `--mechababs`, the fixture campaign pins whichever mechababs is running
     this command, so what gets validated is the code you invoked. babs is a dependency
     of the *generated campaign*, not of mechababs, so it cannot mirror the caller —
-    the fixture campaign gets what a user's campaign would get, unless `--babs` says
-    otherwise.
+    the fixture campaign pins babs `main` (to become the release a user's campaign
+    gets), unless `--babs` says otherwise.
     """
     # argparse.REMAINDER keeps the `--` separator in the list; pytest does not need it.
     extra = args.pytest_args[1:] if args.pytest_args[:1] == ["--"] else args.pytest_args
@@ -480,8 +480,8 @@ def main():
         "--babs",
         default=None,
         metavar="URL@REF",
-        help="pin babs to a git checkout instead of the default, which is what a "
-        "user's own campaign gets: the latest release, frozen by the campaign's lock",
+        help="pin babs to a git checkout instead of the default, babs main "
+        "(to become the latest release, as a user's own campaign gets)",
     )
     pt.add_argument(
         "--mechababs",

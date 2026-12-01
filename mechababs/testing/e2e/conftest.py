@@ -110,10 +110,10 @@ def pytest_addoption(parser):
     parser.addoption(
         "--babs",
         default=None,
-        help="Optional `URL@REF` pinning babs to a git checkout. Omitted, a campaign "
-        "declares babs as a plain dependency and the lock freezes the latest PyPI "
-        "release — which is what a user gets, so it is the default here too. Pass it "
-        "to run the suite against an unmerged babs fix.",
+        help="Optional `URL@REF` pinning babs to a git checkout. Omitted, the suite "
+        "pins babs main (DEFAULT_BABS); that default is to become the latest PyPI "
+        "release a user's campaign gets. Pass it to run the suite against an "
+        "unmerged babs fix.",
     )
 
 

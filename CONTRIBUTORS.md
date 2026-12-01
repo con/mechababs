@@ -61,7 +61,7 @@ Host prerequisites: `podman`, `datalad`, and `/dev/fuse` (in-container singulari
 
 **The tree must be clean, on a branch or tag.** The scenario pins your checkout by ref and clones it, so uncommitted work is not what runs; the script refuses a dirty tree rather than pass while testing your last commit.
 
-**babs under test.** The scenario's campaign gets the released babs by default, frozen by the campaign's lock.
+**babs under test.** The scenario's campaign pins babs `main` by default (`DEFAULT_BABS` in `conftest.py`); that default is to become the released babs, frozen by the campaign's lock (con/mechababs#47).
 To run against a branch, set `BABS_SPEC`; it takes anything `git clone` accepts, a local clone under the workdir included.
 
 ```bash

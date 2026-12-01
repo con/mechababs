@@ -213,7 +213,7 @@ The scenario builds its own fixture study under `--scratch-path` and works there
 - `--cluster PATH` is the cluster config to validate, by path.
 - `--scratch-path DIR` is where the fixture studies, the container dataset they resolve as their sibling, and the caches go. Put it on fast cluster scratch, never home or `/tmp`.
 - `--mechababs URL@REF` overrides the mechababs the fixture campaign pins. Unset, it pins whichever mechababs is running the command, so what is validated is the code you invoked, by the same path a user's own `campaign init` takes.
-- `--babs URL@REF` overrides the babs. Unset, the fixture campaign gets what a user's campaign would get: the latest release, frozen by the campaign's lock. babs is not a mechababs dependency, so it cannot mirror the caller.
+- `--babs URL@REF` overrides the babs. Unset, the fixture campaign pins babs `main`; that default is to become what a user's campaign gets, the latest release frozen by the campaign's lock (con/mechababs#47). babs is not a mechababs dependency, so it cannot mirror the caller.
 - Arguments after a literal `--` pass through to pytest, for example `-- -k test_spine`.
 
 The suite runs with the invoking interpreter's pytest, which is why the invocation installs the `test` extra; it cannot come from the fixture campaign's venv, which does not exist when pytest starts.
